@@ -13,24 +13,26 @@ windowWatcher:subscribe(hs.window.filter.windowFocused, function(window, appName
 end)
 
 hs.hotkey.bind({ 'cmd' }, 'escape', function()
-  if not alacrittyApp then
-    -- Attempt to find it again in case it was launched after Hammerspoon started
+  if not alacrittyApp or not alacrittyApp:isRunning() then
+    -- If so, try to find the application again.
     alacrittyApp = hs.application.find('Alacritty')
-    if not alacrittyApp then return end
+
+    -- If we still can't find it, it's definitely not running, so we stop.
+    if not alacrittyApp then
+      return
+    end
   end
 
+  -- From this point on, we know 'alacrittyApp' is a valid, running application.
   if alacrittyApp:isFrontmost() then
     alacrittyApp:hide()
 
-    -- Wait a tiny moment for the OS to finish its "hide" animation
-    -- before we try to change the focus ourselves. This prevents the race condition.
-    hs.timer.doAfter(0.1, function()
+    hs.timer.doAfter(0.05, function()
       if lastFocusedWindow and not lastFocusedWindow:isDestroyed() and lastFocusedWindow:application():isRunning() then
         lastFocusedWindow:focus()
       end
     end)
   else
-    -- The watcher has already saved our last window, so we just need to activate Alacritty.
     alacrittyApp:activate()
   end
 end)
