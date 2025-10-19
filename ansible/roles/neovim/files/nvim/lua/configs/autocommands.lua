@@ -55,6 +55,18 @@ create_autocmd("FileType", {
 
 create_autocmd("FileType", {
   group = filetype_group,
+  pattern = "*",
+  callback = function()
+    local filename = vim.fn.expand("%:t")
+    local filetype_match = filename:match("^(.*)%.tfvars$")
+    if filetype_match then
+      vim.bo.filetype = 'hcl'
+    end
+  end
+})
+
+create_autocmd("FileType", {
+  group = filetype_group,
   pattern = '.*.env.*',
   callback = function(args)
     vim.bo[args.buf].filetype = 'sh'
