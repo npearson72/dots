@@ -95,17 +95,18 @@
       "node_modules": "node_modules"
     },
     "patternMatches": {
-      "bun*": "bun",
-      "eslint*": "eslint",
-      "fly*": "fly",
-      "pnpm*": "pnpm",
-      "prettier*": "prettier",
-      "wrangler*": "cloudflare",
-      "vite*": "vite"
+      "bunfig.*.toml": "bun",
+      "eslint.*": "eslint",
+      "fly.*.yaml": "fly",
+      "pnpm-.*.yaml": "pnpm",
+      "wrangler.*.json": "cloudflare",
+      "vite.*.ts": "vite"
     },
     "filenames": {
       ".npmrc": "npm",
-      "Jenkinsfile": "jenkins"
+      "Jenkinsfile": "jenkins",
+      ".prettierignore": "prettier",
+      ".prettierrc.json": "prettier"
     },
     "extensions": {
       "tf": "terraform",
