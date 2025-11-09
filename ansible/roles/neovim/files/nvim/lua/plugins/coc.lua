@@ -3,6 +3,7 @@ local config = function()
   -- Globals
   ------------------------------------
   vim.g.coc_global_extensions = {
+    '@yaegassy/coc-tailwindcss3',
     '@yaegassy/coc-volar',
     'coc-biome',
     'coc-css',
