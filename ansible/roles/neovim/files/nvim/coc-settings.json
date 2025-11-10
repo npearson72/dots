@@ -79,6 +79,10 @@
         "code": "",
         "color": "#56adae"
       },
+      "storybook": {
+        "code": "",
+        "color": "#ff4785"
+      },
       "terraform": {
         "code": "",
         "color": "#7b42bc"
@@ -99,6 +103,7 @@
       "eslint.*": "eslint",
       "fly.*.yaml": "fly",
       "pnpm-.*.yaml": "pnpm",
+      ".*.stories.tsx": "storybook",
       "wrangler.*.json": "cloudflare",
       "vite.*.ts": "vite"
     },
