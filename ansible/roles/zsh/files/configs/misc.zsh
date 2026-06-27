@@ -7,7 +7,6 @@ source <(antidote init)
 antidote bundle < $ZSH_FILES/zsh_plugins.txt
 
 # ASDF
-source $HOMEBREW_PREFIX_DIR/opt/asdf/libexec/asdf.sh
 source $HOMEBREW_PREFIX_DIR/share/zsh/site-functions
 
 # Autojump
