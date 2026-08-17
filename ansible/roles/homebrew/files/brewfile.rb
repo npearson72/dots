@@ -3,8 +3,6 @@
 work = File.read("#{Dir.home}/.dots/.env").match?(/COMPUTER_USE=(work)/)
 home = File.read("#{Dir.home}/.dots/.env").match?(/COMPUTER_USE=(home)/)
 
-tap 'int128/kubelogin' if work
-tap 'knqyf263/pet'
 brew 'ansible'
 brew 'antidote'
 brew 'git'
@@ -34,10 +32,11 @@ brew 'gpg' if work
 brew 'gzip'
 brew 'htop'
 brew 'imagemagick'
-brew 'int128/kubelogin/kubelogin' if work
+brew 'kubelogin' if work
 brew 'mas'
 brew 'neovim'
 brew 'openssh'
+brew 'pet'
 brew 'postgresql@17', restart_service: :changed
 brew 'redis', restart_service: :changed
 brew 'ripgrep'
@@ -47,10 +46,10 @@ brew 'tmuxp'
 brew 'tree'
 brew 'unzip'
 brew 'zsh'
-brew 'knqyf263/pet/pet'
 cask '1password'
 cask '1password-cli'
-cask 'cloudflare-warp'
+cask 'android-commandlinetools' if work
+cask 'cloudflare-warp' if home
 cask 'docker-desktop'
 cask 'dropbox' if home
 cask 'figma'
@@ -66,5 +65,6 @@ cask 'pgadmin4'
 cask 'postman'
 cask 'rectangle'
 cask 'slack' if work
+cask 'temurin' if work # Java JDK
 cask 'transmission' if home
 mas 'Bear', id: '1091189122'.to_i
