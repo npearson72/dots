@@ -40,7 +40,6 @@ brew 'pet'
 brew 'postgresql@17', restart_service: :changed
 brew 'redis', restart_service: :changed
 brew 'ripgrep'
-brew 'tldr'
 brew 'tmux'
 brew 'tmuxp'
 brew 'tree'
@@ -65,6 +64,7 @@ cask 'pgadmin4'
 cask 'postman'
 cask 'rectangle'
 cask 'slack' if work
+cask 'tailscale-app' if home
 cask 'temurin' if work # Java JDK
 cask 'transmission' if home
 mas 'Bear', id: '1091189122'.to_i
