@@ -187,8 +187,14 @@
   "suggest.snippetIndicator": " ",
   "suggest.maxCompleteItemCount": 500,
   "suggest.noselect": true,
-  "sumneko-lua.enableNvimLuaDev": true,
   "Lua.hint.enable": false,
+  "Lua.runtime.version": "LuaJIT",
+  "Lua.workspace.library": ["$VIMRUNTIME"],
+  "Lua.workspace.checkThirdParty": false,
   "workspace.rootPatterns": ["package.json", ".gitignore", ".env", ".git"],
-  "snippets.ultisnips.pythonPrompt": false
+  "snippets.ultisnips.pythonPrompt": false,
+  "json.schemaDownload.trustedDomains": {
+    "https://www.schemastore.org": true,
+    "https://json.schemastore.org": true
+  }
 }

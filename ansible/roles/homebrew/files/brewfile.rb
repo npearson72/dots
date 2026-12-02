@@ -48,6 +48,7 @@ brew 'zsh'
 cask '1password'
 cask '1password-cli'
 cask 'android-commandlinetools' if work
+cask 'claude-code@latest'
 cask 'cloudflare-warp' if home
 cask 'docker-desktop'
 cask 'dropbox' if home

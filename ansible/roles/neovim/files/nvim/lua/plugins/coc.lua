@@ -16,6 +16,7 @@ local config = function()
     'coc-highlight',
     'coc-html',
     'coc-json',
+    'coc-luals',
     'coc-prettier',
     'coc-pretty-ts-errors',
     'coc-prisma',
@@ -24,7 +25,6 @@ local config = function()
     'coc-snippets',
     'coc-solargraph',
     'coc-styled-components',
-    'coc-sumneko-lua',
     'coc-tsserver',
   }
 
