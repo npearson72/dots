@@ -15,6 +15,8 @@
 #### To install everything
 `sh ./install.sh`
 
+**Note:** On a brand new machine the first run stops early, right after the zsh role sets up your `.zshrc`. Restart your terminal, then run `sh ./install.sh` again to finish the rest (neovim, mac_os, post_build).
+
 #### To install specific features
 `sh ./install.sh --tags x,y,z`
 
@@ -38,4 +40,4 @@ Homebrew disabled the Alacritty cask (it fails the macOS Gatekeeper check), so i
 `brew_cleanup`
 
 ## Base Ansible command
-`ansible-playbook main.yml -i inventory -v -K`
+`ansible-playbook ansible/main.yml -i ansible/hosts -v -K`
