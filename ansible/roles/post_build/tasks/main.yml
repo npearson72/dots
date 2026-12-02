@@ -1,17 +1,16 @@
-- name: find garbage files
-  find:
-    paths: '{{ home }}'
-    patterns: '^.*(bash|DS_Store|oracle|vim).*$'
-    use_regex: true
-    hidden: true
-    file_type: any
-  register: garbage_files
-
 - name: delete garbage files
   file:
-    path: '{{ item.path }}'
+    path: '{{ home }}/{{ item }}'
     state: absent
-  with_items: '{{ garbage_files.files }}'
+  with_items:
+    - .DS_Store
+    - .bash_history
+    - .bash_profile
+    - .bash_sessions
+    - .bashrc
+    - .oracle_jre_usage
+    - .vim
+    - .viminfo
 
 - name: link .wgetrc file
   file:
