@@ -15,17 +15,17 @@
     "defaults write /Library/Preferences/SystemConfiguration/com.apple.smb.server \
     NetBIOSName -string {{ computer_name }}"
 
-- include_tasks: menu.yml
+- import_tasks: menu.yml
   tags: mac_os_menu
-- include_tasks: dock.yml
+- import_tasks: dock.yml
   tags: mac_os_dock
-- include_tasks: finder.yml
+- import_tasks: finder.yml
   tags: mac_os_finder
-- include_tasks: trackpad.yml
+- import_tasks: trackpad.yml
   tags: mac_os_trackpad
-- include_tasks: keyboard.yml
+- import_tasks: keyboard.yml
   tags: mac_os_keyboard
-- include_tasks: misc.yml
+- import_tasks: misc.yml
   tags: mac_os_misc
 
 - name: kill services
