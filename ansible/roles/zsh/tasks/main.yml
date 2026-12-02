@@ -45,7 +45,7 @@
   file:
     path: '{{ cache_path }}/.zsh_history'
     state: touch
-    mode: u=rw,g=rw,o=rw
+    mode: u=rw
   when: zsh_installed is successful
 
 - name: symlink pet files (config and snippets)

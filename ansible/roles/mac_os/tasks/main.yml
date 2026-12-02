@@ -1,19 +1,22 @@
 - name: close system settings
   command: osascript -e 'tell application "System Settings" to quit'
 
-- name: set computer name, hostname, etc
+- name: set computer name
   become: yes
-  shell: 'scutil --set {{ item }} {{ computer_name }}'
+  command: scutil --set ComputerName "{{ computer_name }}"
+
+- name: set hostname and local hostname
+  become: yes
+  command: 'scutil --set {{ item }} "{{ host_name }}"'
   with_items:
-    - ComputerName
     - HostName
     - LocalHostName
 
 - name: set NetBIOSName
   become: yes
-  shell:
+  command:
     "defaults write /Library/Preferences/SystemConfiguration/com.apple.smb.server \
-    NetBIOSName -string {{ computer_name }}"
+    NetBIOSName -string \"{{ host_name }}\""
 
 - import_tasks: menu.yml
   tags: mac_os_menu
