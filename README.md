@@ -46,6 +46,29 @@ Neovim needs Node for coc.nvim and copilot.vim, so at minimum install `nodejs`.
 
 Repeat for any other languages you need (`ruby`, `python`, `lua`, `terraform`, `terraform-ls`). Each `asdf set --home` writes the version to `~/.tool-versions`.
 
+## 6. Set up the 1Password SSH agent
+
+The playbook installs 1Password, points `~/.ssh/config` at its SSH agent, and tells git to sign commits with `op-ssh-sign`. The rest has to be done by hand in the 1Password app.
+
+1. Open 1Password and sign in
+2. Go to **Settings > Developer** and turn on **Use the SSH agent**
+3. (Optional) On the same screen, turn on **Integrate with 1Password CLI** so `op` unlocks with Touch ID
+4. Make sure your SSH key lives in your **Personal** or **Private** vault (the agent only offers keys from those by default)
+5. Add the public key to GitHub twice: once as an **Authentication key** and once as a **Signing key**
+6. Copy the public key into `.env`, wrapped in quotes because it contains spaces:
+
+`GIT_SIGNING_KEY="ssh-ed25519 AAAA..."`
+
+7. Re-run the git role so commits get signed:
+
+`sh ./install.sh --tags git`
+
+8. Check that it works:
+
+`ssh -T git@github.com`
+
+If `GIT_SIGNING_KEY` is left empty, commit signing stays off so commits don't fail.
+
 ## To brew bundle / brew cleanup
 `brew_bundle`
 

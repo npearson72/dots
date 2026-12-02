@@ -15,7 +15,7 @@
   editor = nvim
   pager = diff-so-fancy | less --tabs=4 -RFX
 [commit]
-  gpgsign = true
+  gpgsign = {{ 'true' if git.signingkey else 'false' }}
 [diff-so-fancy]
   stripLeadingSymbols = false
 [gpg]
@@ -35,4 +35,6 @@
 [user]
   name = {{ git.full_name }}
   email = {{ git.email }}
+{% if git.signingkey %}
   signingkey = {{ git.signingkey }}
+{% endif %}
