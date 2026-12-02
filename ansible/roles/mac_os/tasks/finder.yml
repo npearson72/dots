@@ -14,10 +14,12 @@
   tags: mac_os_finder
 
 - name: enable snap-to-grid for icons on the desktop and in other icon views
-  command: '{{ item }}'
+  shell: >
+    /usr/libexec/PlistBuddy -c "Set {{ item }} grid" ~/Library/Preferences/com.apple.finder.plist ||
+    /usr/libexec/PlistBuddy -c "Add {{ item }} string grid" ~/Library/Preferences/com.apple.finder.plist
   with_items:
-    - /usr/libexec/PlistBuddy -c "Set :DesktopViewSettings:IconViewSettings:arrangeBy grid" ~/Library/Preferences/com.apple.finder.plist
-    - /usr/libexec/PlistBuddy -c "Set :StandardViewSettings:IconViewSettings:arrangeBy grid" ~/Library/Preferences/com.apple.finder.plist
+    - :DesktopViewSettings:IconViewSettings:arrangeBy
+    - :StandardViewSettings:IconViewSettings:arrangeBy
   tags: mac_os_finder
 
 - name: show icons for hard drives, servers, and removable media on the desktop
@@ -30,10 +32,12 @@
   tags: mac_os_finder
 
 - name: increase size of desktop icons
-  command: '{{ item }}'
+  shell: >
+    /usr/libexec/PlistBuddy -c "Set {{ item }} 120" ~/Library/Preferences/com.apple.finder.plist ||
+    /usr/libexec/PlistBuddy -c "Add {{ item }} real 120" ~/Library/Preferences/com.apple.finder.plist
   with_items:
-    - /usr/libexec/PlistBuddy -c "Set :DesktopViewSettings:IconViewSettings:iconSize 120" ~/Library/Preferences/com.apple.finder.plist
-    - /usr/libexec/PlistBuddy -c "Set :StandardViewSettings:IconViewSettings:iconSize 120" ~/Library/Preferences/com.apple.finder.plist
+    - :DesktopViewSettings:IconViewSettings:iconSize
+    - :StandardViewSettings:IconViewSettings:iconSize
   tags: mac_os_finder
 
 - name: show the ~/Library folder
