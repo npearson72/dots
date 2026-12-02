@@ -1,13 +1,18 @@
-- name: add items to menu bar
-  command: "defaults write com.apple.systemuiserver menuExtras -array \
-    '/System/Library/CoreServices/Menu Extras/Volume.menu' \
-    '/System/Library/CoreServices/Menu Extras/Bluetooth.menu'"
+- name: show sound and bluetooth in menu bar
+  command: 'defaults -currentHost write com.apple.controlcenter {{ item }} -int 18'
+  with_items:
+    - Sound
+    - Bluetooth
   tags: mac_os_menu
 
 - name: enable battery percent in menu
-  command: defaults write com.apple.menuextra.battery ShowPercent YES
+  command: defaults -currentHost write com.apple.controlcenter BatteryShowPercentage -bool true
   tags: mac_os_menu
 
-- name: display date in clock
-  command: defaults write com.apple.menuextra.clock DateFormat -string "EEE d MMM h:mm a"
+- name: display day of week, date, and AM/PM in clock
+  command: '{{ item }}'
+  with_items:
+    - defaults write com.apple.menuextra.clock ShowDayOfWeek -bool true
+    - defaults write com.apple.menuextra.clock ShowDate -int 1
+    - defaults write com.apple.menuextra.clock ShowAMPM -bool true
   tags: mac_os_menu

@@ -13,6 +13,8 @@
 - name: set trackpad right corner as right click
   command: '{{ item }}'
   with_items:
+    - defaults write com.apple.AppleMultitouchTrackpad TrackpadCornerSecondaryClick -int 2
+    - defaults write com.apple.AppleMultitouchTrackpad TrackpadRightClick -bool true
     - defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad TrackpadCornerSecondaryClick -int 2
     - defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad TrackpadRightClick -bool true
     - defaults -currentHost write NSGlobalDomain com.apple.trackpad.trackpadCornerClickBehavior -int 1

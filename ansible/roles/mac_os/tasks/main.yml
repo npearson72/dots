@@ -1,5 +1,5 @@
-- name: close system preferences
-  command: osascript -e 'tell application "System Preferences" to quit'
+- name: close system settings
+  command: osascript -e 'tell application "System Settings" to quit'
 
 - name: set computer name, hostname, etc
   become: yes
@@ -35,3 +35,4 @@
     - '-KILL SystemUIServer'
     - Dock
     - Finder
+    - ControlCenter
