@@ -66,3 +66,4 @@ cask 'tailscale-app' if home
 cask 'temurin' if work # Java JDK
 cask 'transmission' if home
 mas 'Bear', id: '1091189122'.to_i
+mas 'Xcode', id: '497799835'.to_i
