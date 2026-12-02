@@ -57,7 +57,6 @@ cask 'google-chrome', args: { appdir: '/Applications' }
 cask 'gpg-suite' if work
 cask 'hammerspoon'
 cask 'iina'
-cask 'microsoft-teams' if work
 cask 'ngrok' if work
 cask 'notunes'
 cask 'pgadmin4'
