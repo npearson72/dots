@@ -24,4 +24,4 @@ source $HOMEBREW_PREFIX_DIR/opt/fzf/shell/key-bindings.zsh
 bindkey '^s' pet-select
 
 # Tmux
-[[ -t 0 ]] && tmux menu
+[[ -o interactive && -t 0 && -t 1 && -z $TMUX ]] && tmux menu
