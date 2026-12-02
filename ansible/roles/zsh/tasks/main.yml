@@ -1,14 +1,7 @@
 - name: check if zsh was brewed
-  shell: brew info zsh
-  register: zsh_brewed
-  ignore_errors: true
-
-- name: get brewed zsh binary path
   stat:
     path: '{{ zsh_path }}'
   register: brewed_zsh_path
-  ignore_errors: true
-  when: zsh_brewed is successful
 
 - name: add brewed zsh to /etc/shells
   become: yes

@@ -1,11 +1,11 @@
-- name: check if alacritty was brewed
-  shell: brew info alacritty
-  register: alacritty_brewed
-  ignore_errors: true
+- name: check if alacritty is installed
+  stat:
+    path: /Applications/Alacritty.app
+  register: alacritty_app
 
 - name: symlink alacritty directory
   file:
     src: '{{ role_path }}/files'
     dest: '{{ alacritty_config_path }}'
     state: link
-  when: alacritty_brewed is successful
+  when: alacritty_app.stat.exists

@@ -1,15 +1,15 @@
 - name: check if hammerspoon was brewed
-  shell: brew info hammerspoon
-  register: hammerspoon_brewed
-  ignore_errors: true
+  stat:
+    path: /Applications/Hammerspoon.app
+  register: hammerspoon_app
 
 - name: set location of hammerspoon config directory
   command: defaults write org.hammerspoon.Hammerspoon MJConfigFile "{{ hammerspoon_config_path }}/init.lua"
-  when: hammerspoon_brewed is successful
+  when: hammerspoon_app.stat.exists
 
 - name: symlink hammerspoon directory
   file:
     src: '{{ role_path }}/files/hammerspoon'
     dest: '{{ hammerspoon_config_path }}'
     state: link
-  when: hammerspoon_brewed is successful
+  when: hammerspoon_app.stat.exists

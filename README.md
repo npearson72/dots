@@ -18,6 +18,20 @@
 #### To install specific features
 `sh ./install.sh --tags x,y,z`
 
+## 4. Install Alacritty manually
+
+Homebrew disabled the Alacritty cask (it fails the macOS Gatekeeper check), so it has to be installed by hand.
+
+1. Download the latest `.dmg` from https://github.com/alacritty/alacritty/releases
+2. Drag `Alacritty.app` into `/Applications`
+3. Clear the quarantine flag so macOS will open it:
+
+`xattr -dr com.apple.quarantine /Applications/Alacritty.app`
+
+4. Re-run the alacritty role to link the config:
+
+`sh ./install.sh --tags alacritty`
+
 ## To brew bundle / brew cleanup
 `brew_bundle`
 
