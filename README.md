@@ -34,6 +34,18 @@ Homebrew disabled the Alacritty cask (it fails the macOS Gatekeeper check), so i
 
 `sh ./install.sh --tags alacritty`
 
+## 5. Install languages with asdf
+
+Neovim needs Node for coc.nvim and copilot.vim, so at minimum install `nodejs`.
+
+`asdf plugin add nodejs`
+
+`asdf install nodejs latest`
+
+`asdf set --home nodejs latest`
+
+Repeat for any other languages you need (`ruby`, `python`, `lua`, `terraform`, `terraform-ls`). Each `asdf set --home` writes the version to `~/.tool-versions`.
+
 ## To brew bundle / brew cleanup
 `brew_bundle`
 
