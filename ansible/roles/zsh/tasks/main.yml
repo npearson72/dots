@@ -10,12 +10,11 @@
   ignore_errors: true
   when: zsh_brewed is successful
 
-- name: replace path to zsh in /etc/shells
+- name: add brewed zsh to /etc/shells
   become: yes
   become_user: root
   lineinfile:
     path: /etc/shells
-    regexp: '.*zsh$'
     line: '{{ zsh_path }}'
   when: brewed_zsh_path.stat.exists
 
