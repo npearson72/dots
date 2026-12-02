@@ -1,8 +1,18 @@
-- name: copy tmux.config
+- name: make sure "{{ tmux_config_path }}" dir exists
+  file:
+    path: '{{ tmux_config_path }}'
+    state: directory
+
+- name: link tmux.conf
   file:
     src: '{{ role_path }}/files/tmux.conf'
-    dest: '{{ home }}/.config/.tmux.conf'
+    dest: '{{ tmux_config_path }}/tmux.conf'
     state: link
+
+- name: remove old tmux.conf link
+  file:
+    path: '{{ home }}/.config/.tmux.conf'
+    state: absent
 
 - name: make sure "{{ tmuxp_path }}" dir exists
   file:
@@ -15,8 +25,3 @@
     dest: '{{ tmuxp_path }}'
     state: link
     force: yes
-
-- name: install tmux plugin manager
-  git:
-    repo: 'https://github.com/tmux-plugins/tpm.git'
-    dest: '{{ home }}/.tmux/plugins/tpm'
