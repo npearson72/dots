@@ -11,8 +11,7 @@ $HOMEBREW_PREFIX_DIR/opt/gnu-which/libexec/gnubin"
 
 export ANDROID_HOME="$HOME/Library/Android/sdk"
 
-EXTRAS_PATH="$HOMEBREW_PREFIX_DIR/bin/aws_completer:\
-$HOMEBREW_PREFIX_DIR/opt/postgresql@17/bin:\
+EXTRAS_PATH="$HOMEBREW_PREFIX_DIR/opt/postgresql@17/bin:\
 $HOMEBREW_PREFIX_DIR/opt/openssl/bin:\
 $ANDROID_HOME/cmdline-tools/latest/bin:\
 $ANDROID_HOME/platform-tools:\

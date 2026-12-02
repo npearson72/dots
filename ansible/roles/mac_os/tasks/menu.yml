@@ -3,11 +3,9 @@
   with_items:
     - Sound
     - Bluetooth
-  tags: mac_os_menu
 
 - name: enable battery percent in menu
   command: defaults -currentHost write com.apple.controlcenter BatteryShowPercentage -bool true
-  tags: mac_os_menu
 
 - name: display day of week, date, and AM/PM in clock
   command: '{{ item }}'
@@ -15,4 +13,3 @@
     - defaults write com.apple.menuextra.clock ShowDayOfWeek -bool true
     - defaults write com.apple.menuextra.clock ShowDate -int 1
     - defaults write com.apple.menuextra.clock ShowAMPM -bool true
-  tags: mac_os_menu

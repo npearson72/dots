@@ -1,13 +1,11 @@
 - name: enable full keyboard access for all controls (i.e. tab in modal dialogs)
   command: defaults write NSGlobalDomain AppleKeyboardUIMode -int 3
-  tags: mac_os_keyboard
 
 - name: set fast keyboard repeat rate
   command: '{{ item }}'
   with_items:
     - defaults write NSGlobalDomain KeyRepeat -int 2
     - defaults write NSGlobalDomain InitialKeyRepeat -int 15
-  tags: mac_os_keyboard
 
 - name: disable shortcuts for mission control
   command:
@@ -34,4 +32,3 @@
     - { key_number: 80, params: [65535, 123, 8781824] }
     - { key_number: 81, params: [65535, 124, 8650752] }
     - { key_number: 82, params: [65535, 124, 8781824] }
-  tags: mac_os_keyboard

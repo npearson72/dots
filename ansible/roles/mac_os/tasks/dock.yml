@@ -1,18 +1,14 @@
 - name: enable autohide of dock
   command: defaults write com.apple.dock autohide -bool true
-  tags: mac_os_dock
 
 - name: enable dock magnification
   command: defaults write com.apple.dock magnification -bool true
-  tags: mac_os_dock
 
 - name: don't show recent applications
   command: defaults write com.apple.dock show-recents -bool false
-  tags: mac_os_doc
 
 - name: remove default icons from dock
   command: dockutil --remove all
-  tags: mac_os_dock
 
 - name: add icons to home dock
   command: dockutil --add "{{ item }}"
@@ -22,4 +18,3 @@
     - /Applications/Bear.app
     - '/System/Applications/Utilities/Activity Monitor.app'
     - /System/Applications/System Settings.app
-  tags: mac_os_dock

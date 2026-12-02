@@ -6,9 +6,6 @@ source $HOMEBREW_PREFIX_DIR/opt/antidote/share/antidote/antidote.zsh
 source <(antidote init)
 antidote bundle < $ZSH_FILES/zsh_plugins.txt
 
-# ASDF
-source $HOMEBREW_PREFIX_DIR/share/zsh/site-functions
-
 # Autojump
 if [ -f $HOMEBREW_PREFIX_DIR/etc/profile.d/autojump.sh ]; then
   source $HOMEBREW_PREFIX_DIR/etc/profile.d/autojump.sh
