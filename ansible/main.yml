@@ -4,6 +4,7 @@
     user: "{{ lookup('env', 'USER') }}"
     home: "{{ lookup('env', 'HOME') }}"
     computer_name: "{{ lookup('env', 'COMPUTER_NAME') }}"
+    computer_use: "{{ lookup('env', 'COMPUTER_USE') }}"
   roles:
     - { role: pre_build, tags: pre_build }
     - { role: homebrew, tags: homebrew }

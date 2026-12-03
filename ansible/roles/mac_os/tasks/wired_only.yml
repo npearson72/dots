@@ -1,0 +1,21 @@
+- name: find the wifi device
+  shell: >
+    networksetup -listallhardwareports | awk '/Hardware Port: Wi-Fi/ { getline; print $2 }'
+  register: wifi_device
+  changed_when: false
+
+- name: turn off wifi
+  become: yes
+  command: 'networksetup -setairportpower {{ wifi_device.stdout }} off'
+  when: wifi_device.stdout != ''
+
+- name: turn off bluetooth
+  command: blueutil --power 0
+
+- name: turn off automatic time zone
+  become: yes
+  command: defaults write /Library/Preferences/com.apple.timezone.auto Active -bool false
+
+- name: set time zone
+  become: yes
+  command: 'systemsetup -settimezone {{ time_zone }}'

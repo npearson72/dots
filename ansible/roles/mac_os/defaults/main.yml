@@ -1,1 +1,2 @@
 host_name: "{{ computer_name | replace(' ', '-') }}"
+time_zone: America/Boise

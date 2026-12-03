@@ -10,6 +10,7 @@ brew 'asdf'
 brew 'autojump'
 brew 'awscli'
 brew 'bat'
+brew 'blueutil' if work
 brew 'cloudflared'
 brew 'cmake'
 brew 'coreutils'

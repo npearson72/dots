@@ -1,0 +1,5 @@
+- name: disable handoff and universal clipboard
+  command: 'defaults -currentHost write com.apple.coreservices.useractivityd {{ item }} -bool false'
+  with_items:
+    - ActivityAdvertisingAllowed
+    - ActivityReceivingAllowed

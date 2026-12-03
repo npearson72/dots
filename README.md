@@ -69,6 +69,12 @@ The playbook installs 1Password, points `~/.ssh/config` at its SSH agent, and te
 
 If `GIT_SIGNING_KEY` is left empty, commit signing stays off so commits don't fail.
 
+## 7. Work machine: wired only
+
+When `COMPUTER_USE=work`, the mac_os role turns off Wi-Fi and Bluetooth, turns off the automatic time zone, and sets the time zone to `time_zone` (in `ansible/roles/mac_os/defaults/main.yml`).
+
+Location Services is protected by macOS and can't be scripted, so turn it off by hand in **System Settings > Privacy & Security > Location Services**.
+
 ## To brew bundle / brew cleanup
 `brew_bundle`
 

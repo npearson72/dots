@@ -30,6 +30,11 @@
   tags: mac_os_keyboard
 - import_tasks: misc.yml
   tags: mac_os_misc
+- import_tasks: handoff.yml
+  tags: mac_os_handoff
+- import_tasks: wired_only.yml
+  tags: mac_os_wired_only
+  when: computer_use == 'work'
 
 - name: kill services
   become: yes
